@@ -1,0 +1,14 @@
+{
+  "name": "בודפשט 2026 🎄",
+  "short_name": "בודפשט",
+  "description": "מסלול טיול בבודפשט, דצמבר 2026",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#eff5ff",
+  "theme_color": "#174a9b",
+  "lang": "he",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
