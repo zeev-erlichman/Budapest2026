@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="theme-color" content="#174a9b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="בודפשט 2026">
+<link rel="manifest" href="manifest.json">
+<title>בודפשט 2026 🎄</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #eff5ff; color: #17345f; font: 18px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif }
+main { max-width: 640px; margin: auto; padding: 14px 14px 50px }
+
+.hero { background: linear-gradient(135deg, #174a9b, #4285e8); color: white; border-radius: 22px; padding: 25px 20px }
+.hero h1 { font-size: 38px; margin: 3px 0 }
+.hero p { margin: 6px 0 }
+
+.card { background: white; border-radius: 18px; padding: 19px; margin: 15px 0; box-shadow: 0 3px 15px #164b9b13 }
+h2 { font-size: 23px; margin: 0 0 12px }
+h3 { font-size: 20px; margin: 0 0 10px }
+
+.flight { background: #e7f0ff; padding: 13px; border-radius: 12px; margin: 9px 0; font-size: 18px }
+.flight b { display: block; font-size: 19px }
+
+.hotel-info { background: #f0f7ff; border-radius: 12px; padding: 12px 14px; margin: 9px 0; font-size: 17px; line-height: 1.7 }
+.hotel-info b { display: block; font-size: 18px; margin-bottom: 2px }
+
+.tabs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin: 15px 0 }
+button { font: inherit; cursor: pointer; min-height: 52px; border: 0; border-radius: 13px; background: #dbe9ff; color: #174a9b; font-weight: 650; padding: 10px }
+button.active { background: #174a9b; color: white }
+
+.stop { display: grid; grid-template-columns: 26px 53px minmax(0,1fr); gap: 10px; padding: 18px 0; border-bottom: 1px solid #dce6f5; align-items: start }
+.stop:last-child { border-bottom: 0 }
+.stop.current-stop { background: #fff9e6; border-radius: 12px; padding: 12px 10px; margin: 4px -10px; border: 2px solid #f0c040; border-bottom: 2px solid #f0c040; position: relative }
+.current-badge { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: #f0c040; color: #5a3a00; font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 20px; white-space: nowrap }
+.stop input[type=checkbox] { width: 24px; height: 24px; accent-color: #2367c5; margin-top: 4px }
+.time { font-weight: bold; color: #2367c5; font-size: 16px }
+
+.stop .placebtn { background: none; color: inherit; padding: 0; min-height: 0; border: 0; text-align: right; font: inherit; font-size: 19px; font-weight: 750; white-space: normal; display: block; width: 100%; cursor: pointer }
+.stop .placebtn::after { content: '  ←'; color: #2367c5; font-size: 16px }
+.done .placebtn { text-decoration: line-through; opacity: .55 }
+
+.map { display: inline-block; padding: 6px 0; color: #1456a5; font-size: 17px; font-weight: 600 }
+.muted { font-size: 16px; color: #536987 }
+.note { background: #fff3d6; padding: 12px; border-radius: 12px; font-size: 16px }
+
+.note-toggle { background: none; border: none; color: #2367c5; font-size: 13px; padding: 2px 0; min-height: 0; cursor: pointer; text-decoration: underline; display: block; margin-top: 4px }
+.stop-note-area { width: 100%; border: 1px solid #dce6f5; border-radius: 8px; padding: 7px 9px; font: 14px/1.4 inherit; color: inherit; background: #f8fbff; resize: vertical; min-height: 36px; max-height: 150px; margin-top: 4px; display: block }
+.stop-note-area:focus { outline: 2px solid #2367c5; border-color: transparent }
+
+.progress { height: 12px; background: #dce6f5; border-radius: 12px; overflow: hidden }
+.fill { height: 100%; background: #3678db; width: 0; transition: width 0.35s ease }
+a { color: #1456a5 }
+#reset { width: 100%; margin-top: 12px }
+
+.swipe-hint { text-align: center; font-size: 13px; color: #aabbcc; margin: -6px 0 4px; user-select: none }
+
+.conv-row { display: flex; align-items: center; gap: 10px; margin: 10px 0 }
+.conv-row input { flex: 0 0 110px; border: 1.5px solid #c4d7f5; border-radius: 10px; padding: 9px 11px; font: 18px inherit; color: inherit; background: #f8fbff; min-width: 0 }
+.conv-row input:focus { outline: 2px solid #2367c5; border-color: transparent }
+.conv-result { font-size: 22px; font-weight: bold; color: #174a9b; flex: 1; min-width: 0 }
+.conv-label { font-size: 15px; color: #536987; min-width: 36px }
+.rate-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 15px; flex-wrap: wrap }
+.rate-row input { width: 80px; border: 1.5px solid #c4d7f5; border-radius: 8px; padding: 5px 8px; font: 15px inherit; color: inherit; background: #f8fbff }
+.rate-row input:focus { outline: 2px solid #2367c5; border-color: transparent }
+#rateStatus { font-size: 13px; color: #2a7a2a }
+
+.pack-progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px }
+.pack-progress-row .progress { flex: 1 }
+.pack-progress-row span { font-size: 15px; color: #536987; white-space: nowrap }
+.pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px }
+@media (max-width: 400px) { .pack-grid { grid-template-columns: 1fr } }
+.pack-item { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #eef3fb; font-size: 17px }
+.pack-item input[type=checkbox] { width: 20px; height: 20px; accent-color: #2367c5; flex-shrink: 0 }
+.pack-item label { cursor: pointer; flex: 1 }
+.pack-item.done label { text-decoration: line-through; opacity: .55 }
+.pack-add { display: flex; gap: 8px; margin-top: 12px }
+.pack-add input { flex: 1; border: 1.5px solid #c4d7f5; border-radius: 10px; padding: 9px 12px; font: 17px inherit; color: inherit; background: #f8fbff; min-width: 0 }
+.pack-add input:focus { outline: 2px solid #2367c5; border-color: transparent }
+.pack-add button { min-height: 0; padding: 9px 16px; flex-shrink: 0 }
+
+.collapsible-hd { display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none }
+.collapsible-hd h3 { margin: 0 }
+.toggle-icon { font-size: 18px; color: #2367c5; transition: transform 0.2s }
+
+dialog { border: none; border-radius: 18px; padding: 24px; background: white; box-shadow: 0 8px 40px #164b9b30; max-width: 320px; width: 90%; font: inherit; color: inherit; direction: rtl }
+dialog::backdrop { background: rgba(0,0,0,.45) }
+dialog h3 { margin: 0 0 10px; font-size: 20px }
+dialog p { margin: 0 0 20px; font-size: 17px }
+.dlg-btns { display: flex; gap: 10px }
+.dlg-btns button { flex: 1; min-height: 46px }
+.btn-danger { background: #c0392b !important; color: white !important }
+.btn-cancel { background: #dbe9ff !important; color: #174a9b !important }
+
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #174a9b; color: white; padding: 11px 22px; border-radius: 24px; font-size: 16px; font-weight: 600; box-shadow: 0 4px 20px rgba(0,0,0,.3); z-index: 100; white-space: nowrap; pointer-events: none; animation: slideUp .3s ease }
+@keyframes slideUp { from { opacity: 0; transform: translateX(-50%) translateY(16px) } to { opacity: 1; transform: translateX(-50%) translateY(0) } }
+
+.extra { margin-top: 14px }
+.extra h3 { font-size: 18px; margin-bottom: 8px }
+.extra button { width: 100%; text-align: right; white-space: normal; background: #dbe9ff; margin-bottom: 6px }
+
+.detailpage { position: fixed; inset: 0; z-index: 20; background: #eff5ff; overflow: auto; overscroll-behavior: contain; padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom) }
+.detailinner { max-width: 640px; margin: 12px auto 40px }
+.back { width: 100%; text-align: right; background: #174a9b; color: white; margin-bottom: 12px }
+.photo { width: 100%; height: 245px; object-fit: cover; border-radius: 16px; background: #dbe9ff }
+.photocredit { font-size: 12px; color: #536987; overflow-wrap: anywhere }
+.detailpage h2 { font-size: 27px; margin-top: 15px }
+.detailpage p { font-size: 18px; line-height: 1.75 }
+.detailpage .action { display: block; background: #174a9b; color: white; text-align: center; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: bold; margin-top: 15px }
+.detailpage[hidden] { display: none }
+.tip { background: #e7f0ff; border-radius: 12px; padding: 13px }
+.photoerror { background: #dbe9ff; padding: 20px; border-radius: 12px }
+
+@media (prefers-color-scheme: dark) {
+  body { background: #101d35; color: #e9f2ff }
+  .card { background: #1d3152 }
+  .flight { background: #28446c }
+  .hotel-info { background: #1a3060 }
+  .muted { color: #bbcae5 }
+  .stop { border-color: #39547a }
+  .note { background: #52472b; color: #fff1d5 }
+  button { background: #315b96; color: white }
+  button.active { background: #4285e8 }
+  .btn-danger { background: #9b2020 !important }
+  .btn-cancel { background: #39547a !important; color: #e9f2ff !important }
+  .map, a { color: #9ac6ff }
+  .detailpage { background: #101d35 }
+  .tip { background: #28446c }
+  .photocredit { color: #bbcae5 }
+  .stop.current-stop { background: #3a2e00; border-color: #d4a800 }
+  .current-badge { background: #d4a800; color: #3a2e00 }
+  .conv-row input, .rate-row input, .pack-add input, .stop-note-area { background: #1a3060; border-color: #39547a; color: #e9f2ff }
+  .conv-result { color: #9ac6ff }
+  dialog { background: #1d3152; color: #e9f2ff }
+  dialog::backdrop { background: rgba(0,0,0,.65) }
+  .pack-item { border-color: #39547a }
+  .toggle-icon { color: #9ac6ff }
+  .swipe-hint { color: #2d4a6a }
+  .note-toggle { color: #9ac6ff }
+  #rateStatus { color: #5dbe5d }
+  .sfield label { color: #bbcae5 }
+  .sfield input { background: #1a3060; border-color: #39547a; color: #e9f2ff }
+  .sfield input.needs-fill { background: #3a2800; border-color: #e67e22 }
+  .food-item { background: #28446c }
+  .food-notes { color: #bbcae5 }
+  .del-btn { background: #4a1515 !important; color: #ff9898 !important }
+  .food-form input { background: #1a3060; border-color: #39547a; color: #e9f2ff }
+}
+
+/* Card header with edit button */
+.card-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px }
+.card-hd h2 { margin: 0 }
+.edit-btn { min-height: 0; padding: 6px 14px; font-size: 15px; border-radius: 10px }
+
+/* Settings form */
+.sfield { margin-bottom: 14px }
+.sfield:last-child { margin-bottom: 0 }
+.sfield label { display: block; font-size: 15px; color: #536987; margin-bottom: 5px; font-weight: 600 }
+.sfield input { width: 100%; border: 1.5px solid #c4d7f5; border-radius: 10px; padding: 10px 12px; font: 17px inherit; color: inherit; background: #f8fbff }
+.sfield input:focus { outline: 2px solid #2367c5; border-color: transparent }
+.sfield input.needs-fill { border-color: #e67e22; background: #fff8f0 }
+.s2col { display: grid; grid-template-columns: 1fr 130px; gap: 8px; align-items: end }
+@media (max-width: 360px) { .s2col { grid-template-columns: 1fr } }
+.settings-note { text-align: center; font-size: 14px; color: #536987; margin: 4px 0 0 }
+
+/* Food list */
+.food-item { background: #f0f7ff; border-radius: 12px; padding: 12px 14px; margin: 8px 0 }
+.food-name { font-weight: 700; font-size: 18px }
+.food-notes { font-size: 15px; color: #536987; margin-top: 3px }
+.food-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap }
+.del-btn { min-height: 0; padding: 5px 12px; font-size: 14px; background: #ffe0e0 !important; color: #c0392b !important; border-radius: 8px }
+.food-form { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #dce6f5 }
+.food-form input { width: 100%; border: 1.5px solid #c4d7f5; border-radius: 10px; padding: 9px 12px; font: 17px inherit; color: inherit; background: #f8fbff }
+.food-form input:focus { outline: 2px solid #2367c5; border-color: transparent }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>✈️ חופשת כריסמס</div>
+    <h1>בודפשט 🎄</h1>
+    <p>18–21 בדצמבר 2026</p>
+    <p>שישי עד שני · 4 ימים</p>
+  </header>
+
+  <section class="card">
+    <div class="card-hd">
+      <h2>✈️ טיסות ומלון</h2>
+      <button type="button" id="openSettings" class="edit-btn">⚙️ עריכה</button>
+    </div>
+    <div class="flight" id="f1display"></div>
+    <div class="flight" id="f2display"></div>
+    <div class="hotel-info" id="hotelInfoContent"></div>
+    <div class="note">יש לוודא את פרטי הטיסות, כתובת המלון ושעות הפעילות.</div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="בחירת יום"></nav>
+  <p class="swipe-hint" aria-hidden="true">← החליקו לעבור בין ימים →</p>
+
+  <section class="card" id="dayCard">
+    <h2 id="title"></h2>
+    <p id="desc" class="muted"></p>
+    <div id="stops"></div>
+  </section>
+
+  <section class="card">
+    <h3>✅ התקדמות בטיול</h3>
+    <p id="count" class="muted"></p>
+    <div class="progress"><div class="fill" id="fill"></div></div>
+    <button type="button" id="reset">איפוס סימונים</button>
+  </section>
+
+  <section class="card">
+    <div class="collapsible-hd" id="convHd" role="button" tabindex="0" aria-expanded="true" aria-controls="convBody">
+      <h3>💱 המרת מטבע</h3>
+      <span class="toggle-icon" id="convIcon">▼</span>
+    </div>
+    <div id="convBody">
+      <div class="conv-row">
+        <span class="conv-label">₪</span>
+        <input type="number" id="ilsInput" placeholder="שקלים" min="0" inputmode="decimal">
+        <span style="font-size:20px;flex-shrink:0">＝</span>
+        <span class="conv-result" id="hufResult">—</span>
+        <span class="conv-label">HUF</span>
+      </div>
+      <div class="conv-row">
+        <span class="conv-label">HUF</span>
+        <input type="number" id="hufInput" placeholder="פורינט" min="0" inputmode="decimal">
+        <span style="font-size:20px;flex-shrink:0">＝</span>
+        <span class="conv-result" id="ilsResult">—</span>
+        <span class="conv-label">₪</span>
+      </div>
+      <div class="rate-row">
+        <span class="muted">שער: 1 ₪ =</span>
+        <input type="number" id="rateInput" value="86" min="1" step="0.1" inputmode="decimal" aria-label="שער המרה">
+        <span class="muted">HUF</span>
+        <span id="rateStatus"></span>
+      </div>
+      <p class="muted" style="font-size:14px;margin:8px 0 0">השער המוצג הוא הערכה — בדקו שער עדכני לפני הטיול.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="collapsible-hd" id="packHd" role="button" tabindex="0" aria-expanded="false" aria-controls="packBody">
+      <h3>🧳 לא לשכוח</h3>
+      <span class="toggle-icon" id="packIcon" style="transform:rotate(-90deg)">▼</span>
+    </div>
+    <div id="packBody" style="display:none">
+      <div class="pack-progress-row">
+        <span id="packCount"></span>
+        <div class="progress"><div class="fill" id="packFill"></div></div>
+      </div>
+      <div class="pack-grid" id="packList"></div>
+      <div class="pack-add">
+        <input type="text" id="packNewItem" placeholder="פריט נוסף..." maxlength="60">
+        <button type="button" id="packAddBtn">הוסף</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="collapsible-hd" id="foodHd" role="button" tabindex="0" aria-expanded="false" aria-controls="foodBody">
+      <h3>🍽️ מסעדות ובתי קפה</h3>
+      <span class="toggle-icon" id="foodIcon" style="transform:rotate(-90deg)">▼</span>
+    </div>
+    <div id="foodBody" style="display:none">
+      <div id="foodList"></div>
+      <div class="food-form">
+        <input type="text" id="foodName" placeholder="שם המקום" maxlength="80" autocomplete="off">
+        <input type="text" id="foodNotes" placeholder="הערות (אופציונלי)" maxlength="150" autocomplete="off">
+        <input type="url" id="foodMapUrl" placeholder="קישור ל-Google Maps" autocomplete="off" inputmode="url">
+        <button type="button" id="foodAddBtn">➕ הוסף מקום</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>💡 טיפים</h3>
+    <p class="muted">מחשיך מוקדם בדצמבר. כדאי להזמין שייט ומרחצאות מראש. ביום שני האטרקציות אופציונליות בלבד: יעד ההגעה לשדה הוא 11:10, בכפוף לזמני הנסיעה ולהנחיות חברת התעופה. השעות במסלול הן הצעות, לא שעות פתיחה מאומתות.</p>
+  </section>
+</main>
+
+<!-- Settings page -->
+<section class="detailpage" id="settingsPage" hidden role="dialog" aria-modal="true" aria-label="הגדרות טיול" tabindex="-1">
+  <div class="detailinner">
+    <button class="back" id="settingsBack" type="button">→ חזרה למסלול</button>
+
+    <div class="card">
+      <h2>🏨 מלון</h2>
+      <div class="sfield">
+        <label for="sHotelName">שם המלון</label>
+        <input type="text" id="sHotelName" placeholder="שם המלון" autocomplete="off">
+      </div>
+      <div class="sfield">
+        <label for="sHotelAddress">כתובת מדויקת</label>
+        <input type="text" id="sHotelAddress" placeholder="לדוגמה: Dohány utca 20, Budapest" autocomplete="off">
+      </div>
+      <div class="sfield">
+        <label for="sHotelPhone">טלפון (אופציונלי)</label>
+        <input type="tel" id="sHotelPhone" placeholder="+36 1 …" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✈️ טיסת הלוך</h2>
+      <div class="sfield">
+        <label for="sf1Num">מספר טיסה</label>
+        <input type="text" id="sf1Num" placeholder="BZ444" autocomplete="off">
+      </div>
+      <div class="sfield">
+        <label for="sf1Day">יום ותאריך</label>
+        <input type="text" id="sf1Day" placeholder="שישי 18.12" autocomplete="off">
+      </div>
+      <div class="s2col sfield">
+        <div>
+          <label for="sf1From">עיר יציאה</label>
+          <input type="text" id="sf1From" placeholder="תל אביב" autocomplete="off">
+        </div>
+        <div>
+          <label for="sf1FromTime">שעת יציאה</label>
+          <input type="time" id="sf1FromTime">
+        </div>
+      </div>
+      <div class="s2col sfield">
+        <div>
+          <label for="sf1To">עיר הגעה</label>
+          <input type="text" id="sf1To" placeholder="בודפשט" autocomplete="off">
+        </div>
+        <div>
+          <label for="sf1ToTime">שעת הגעה</label>
+          <input type="time" id="sf1ToTime">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✈️ טיסת חזור</h2>
+      <div class="sfield">
+        <label for="sf2Num">מספר טיסה</label>
+        <input type="text" id="sf2Num" placeholder="BZ441" autocomplete="off">
+      </div>
+      <div class="sfield">
+        <label for="sf2Day">יום ותאריך</label>
+        <input type="text" id="sf2Day" placeholder="שני 21.12" autocomplete="off">
+      </div>
+      <div class="s2col sfield">
+        <div>
+          <label for="sf2From">עיר יציאה</label>
+          <input type="text" id="sf2From" placeholder="בודפשט" autocomplete="off">
+        </div>
+        <div>
+          <label for="sf2FromTime">שעת יציאה</label>
+          <input type="time" id="sf2FromTime">
+        </div>
+      </div>
+      <div class="s2col sfield">
+        <div>
+          <label for="sf2To">עיר הגעה</label>
+          <input type="text" id="sf2To" placeholder="תל אביב" autocomplete="off">
+        </div>
+        <div>
+          <label for="sf2ToTime">שעת הגעה</label>
+          <input type="time" id="sf2ToTime">
+        </div>
+      </div>
+    </div>
+
+    <p class="settings-note muted">שינויים נשמרים אוטומטית</p>
+  </div>
+</section>
+
+<section class="detailpage" id="detailPage" hidden role="dialog" aria-modal="true" aria-label="פרטי יעד" tabindex="-1">
+  <div class="detailinner">
+    <button class="back" id="back" type="button">→ חזרה למסלול</button>
+    <div class="card">
+      <div id="photoWrap"><div class="photoerror">טוען תמונה מהיעד...</div></div>
+      <h2 id="detailTitle"></h2>
+      <p id="detailText"></p>
+      <div class="tip" id="detailTip"></div>
+      <a id="detailMap" class="action" target="_blank" rel="noopener">📍 ניווט ליעד ב־Google Maps</a>
+      <p class="photocredit" id="photoCredit"></p>
+    </div>
+  </div>
+</section>
+
+<dialog id="resetDialog" aria-labelledby="resetDlgTitle">
+  <h3 id="resetDlgTitle">איפוס סימונים</h3>
+  <p>לאפס את כל סימוני הביקור? ההערות האישיות יישמרו.</p>
+  <div class="dlg-btns">
+    <button type="button" class="btn-danger" id="confirmReset">כן, אפס</button>
+    <button type="button" class="btn-cancel" id="cancelReset">ביטול</button>
+  </div>
+</dialog>
+
+<script>
+const descriptions = {
+  'נחיתה בבודפשט': ['אחרי הנחיתה עוברים ביקורת דרכונים, אוספים מזוודות וממשיכים למלון.', 'השאירו זמן לנסיעה ולצ׳ק אין לפני יציאה לשוק.', 'Budapest Ferenc Liszt International Airport'],
+  'הגעה למלון Wonder': ['צ׳ק אין, התארגנות קצרה והכנה לערב הראשון בעיר.', 'בדקו את כתובת המלון המדויקת בהזמנה לפני ניווט.', 'Budapest hotel lobby'],
+  'שוק חג המולד בכיכר וורושמרטי': ['השוק המרכזי בכיכר וורושמרטי משלב דוכני עבודות יד, מאפים הונגריים, משקאות חמים וקישוטי חג.', 'ביום ההגעה כדאי ליהנות מסיבוב קצר, אם הדוכנים עדיין פתוחים.', 'Vörösmarty Square Christmas market Budapest'],
+  'ארוחת ערב במרכז': ['בחרו מסעדה הונגרית או בית קפה באזור דיאק. זו הזדמנות לנסות גולאש, פפריקש או קינוח מקומי.', 'בדקו שעות מטבח בערב שישי והזמינו מקום אם צריך.', 'Deák Ferenc Square Budapest'],
+  'כיכר דיאק': ['כיכר דיאק היא נקודת פתיחה נוחה במרכז פשט וצומת תחבורה מרכזי. ממנה אפשר לצאת ברגל לרחובות הקניות ולשווקים.', 'התחילו כאן את היום, והמשיכו ברגל לכיוון מדרחוב ואצי.', 'Deák Ferenc tér Budapest'],
+  'מדרחוב ואצי': ['מדרחוב ואצי הוא רחוב קניות תוסס עם חנויות, בתי קפה וחזיתות יפות. הוא מוביל לאזור כיכר וורושמרטי.', 'הקדישו זמן לעצירה לקפה או לקיורטוש קלוש חם.', 'Váci utca Budapest'],
+  'שוק כיכר וורושמרטי': ['אחד משווקי חג המולד המזוהים עם בודפשט: דוכני מתנות, אוכל מקומי ואווירת חורף חגיגית.', 'אפשר לשלב ארוחת צהריים קלילה בדוכנים.', 'Vörösmarty Square Christmas Market Budapest'],
+  'בזיליקת סנט אישטוון': ['הבזיליקה היא מהמבנים המרשימים במרכז העיר. כדאי להתבונן בחזית, להיכנס אם פתוח ולהתרשם מהכיפה ומהחלל הפנימי.', 'תכננו להגיע לאזור לפני החשיכה ולהישאר לשוק המואר.', 'St Stephen Basilica Budapest'],
+  'שוק הכריסמס בבזיליקה': ['השוק שלפני בזיליקת סנט אישטוון מפורסם באורות החג ובמופעי האור על חזית הכנסייה.', 'מומלץ להגיע בשעות אחר הצהריים המאוחרות ולהישאר אחרי שהאורות נדלקים.', 'Advent Basilica Christmas Market Budapest'],
+  'שייט לילי בדנובה': ['שייט ערב בדנובה מציג את הפרלמנט, הגשרים וטירת בודה כשהם מוארים. זו אחת החוויות היפות בעיר בחורף.', 'הזמינו מראש; בדקו רציף יציאה, שעה ותנאי ביטול. כדאי להביא מעיל חם.', 'Budapest Danube night cruise parliament'],
+  'בסטיון הדייגים': ['מרפסות האבן והמגדלים של בסטיון הדייגים מציעים תצפית נהדרת אל הדנובה, בניין הפרלמנט וצד פשט.', 'בוקר מוקדם נעים לצילום ולפני העומס.', 'Fishermans Bastion Budapest'],
+  'כנסיית מתיאש': ['כנסיית מתיאש ניצבת בלב רובע הטירה, עם גג רעפים צבעוני וארכיטקטורה מרשימה. סביב הכנסייה סמטאות עתיקות וכיכרות נעימות.', 'שלבו סיבוב רגלי ברחובות הרובע; כניסה לכנסייה תלויה בשעות הפתיחה.', 'Matthias Church Budapest'],
+  'טירת בודה': ['מתחם טירת בודה כולל חצרות, מבנים היסטוריים ונקודות תצפית אל הדנובה. אפשר לטייל בחוץ בלי להיכנס למוזיאונים.', 'המשיכו ברגל לאורך החצרות והמרפסות, עם עצירות לצילום.', 'Buda Castle Budapest'],
+  'ארוחת צהריים': ['אחרי הביקור בבודה כדאי לעצור לארוחה חמה לפני החזרה לצד פשט.', 'השאירו מרווח נסיעה למרחצאות.', 'Buda Castle Budapest'],
+  'מרחצאות סצ׳ניי': ['מרחצאות סצ׳ניי מציעים בריכות תרמיות חמות, כולל בריכות חיצוניות שמרגישות מיוחדות באוויר הקר של דצמבר.', 'הזמינו כניסה מראש ובדקו מה צריך להביא: בגד ים, כפכפים ומגבת.', 'Szechenyi Thermal Bath Budapest'],
+  'ארוחת ערב הונגרית': ['סיימו את הערב במסעדה הונגרית עם אוכל מקומי וקינוח.', 'כדאי להזמין מקום מראש, במיוחד בסוף השבוע שלפני חג המולד.', 'Hungarian restaurant Budapest'],
+  'ארוחת בוקר וצ׳ק אאוט': ['בוקר אחרון בעיר: ארוחת בוקר, סידור מזוודות וצ׳ק אאוט.', 'בדקו עם המלון אם אפשר להשאיר מזוודות לזמן קצר.', 'Budapest hotel breakfast'],
+  'כיכר הגיבורים (אופציונלי)': ['כיכר הגיבורים היא אחת הכיכרות המרשימות בבודפשט ונמצאת בכניסה לפארק העירוני.', 'ביום הטיסה זו עצירה קצרה בלבד, ורק אם לא פוגעת בזמן ההגעה לשדה.', 'Heroes Square Budapest'],
+  'טירת ויידהוניאד (אופציונלי)': ['טירת ויידהוניאד בפארק העירוני מוקפת שבילים ואגם שבחורף משמש אזור החלקה על הקרח בהתאם לעונה ולפעילות.', 'אפשר לצפות במשטח ההחלקה, אבל לא לתכנן החלקה מלאה בבוקר הטיסה.', 'Vajdahunyad Castle Budapest ice rink'],
+  'איסוף מזוודות ויציאה': ['חזרו למלון, אספו מזוודות וצאו לשדה התעופה.', 'אל תתעכבו: תנועה, מזג אוויר ובידוק עלולים להאריך את הדרך.', 'Budapest hotel'],
+  'הגעה מומלצת לשדה': ['יעד תכנון להגעה לשדה כשלוש שעות לפני ההמראה.', 'אמתו את זמן ההתייצבות הנדרש עם חברת התעופה.', 'Budapest Airport terminal'],
+  'טיסת BZ441 לתל אביב': ['טיסת החזור מבודפשט לתל אביב ביום שני, 21.12.2026. המראה מתוכננת ל־14:10 ונחיתה ב־18:25.', 'בדקו שוב את פרטי הכרטיס והטרמינל.', 'Budapest Airport terminal'],
+  'משטח ההחלקה בפארק העירוני': ['ליד טירת ויידהוניאד נמצא משטח החלקה עונתי גדול. הפעילות תלויה בלוח העונה ובתנאי מזג האוויר.', 'כדאי לשלב ביום פנוי ולא בבוקר הטיסה.', 'Budapest City Park Ice Rink'],
+  'שוק חג המולד באובודה': ['שוק חג קטן ואינטימי יותר ברובע אובודה, סביב הכיכר המרכזית, עם אווירה מקומית.', 'בדקו שהוא פעיל ביום הביקור; הנסיעה אליו מוסיפה זמן.', 'Óbuda Christmas Market Budapest'],
+};
+
+const days = [
+  { name: 'שישי 18.12', title: 'נחיתה וערב ראשון', desc: 'ערב קליל אחרי הטיסה', date: '2026-12-18',
+    stops: [['17:05','נחיתה בבודפשט','Budapest Airport'],['19:00','הגעה למלון Wonder','Wonder Budapest hotel'],['20:00','שוק חג המולד בכיכר וורושמרטי','Vorosmarty Square Budapest'],['21:00','ארוחת ערב במרכז','Deak Ferenc ter Budapest']] },
+  { name: 'שבת 19.12', title: 'מרכז פשט ושווקי כריסמס', desc: 'טיול רגלי, שווקים ואורות חג', date: '2026-12-19',
+    stops: [['09:30','כיכר דיאק','Deak Ferenc ter Budapest'],['10:30','מדרחוב ואצי','Vaci utca Budapest'],['12:00','שוק כיכר וורושמרטי','Vorosmarty Square Budapest'],['14:30','בזיליקת סנט אישטוון','St Stephens Basilica Budapest'],['16:30','שוק הכריסמס בבזיליקה','Advent Basilica Budapest'],['19:00','שייט לילי בדנובה','Budapest Danube river cruise']] },
+  { name: 'ראשון 20.12', title: 'בודה והמרחצאות', desc: 'תצפיות, סמטאות עתיקות וסיום חמים', date: '2026-12-20',
+    stops: [['09:30','בסטיון הדייגים','Fishermans Bastion Budapest'],['10:30','כנסיית מתיאש','Matthias Church Budapest'],['12:30','טירת בודה','Buda Castle Budapest'],['14:00','ארוחת צהריים','Buda Castle Budapest'],['16:00','מרחצאות סצ׳ניי','Szechenyi Thermal Bath Budapest'],['19:30','ארוחת ערב הונגרית','Hungarian restaurant Budapest']] },
+  { name: 'שני 21.12', title: 'בוקר קצר וחזרה הביתה', desc: 'טיול קצר רק אם יש זמן, בלי לסכן את הטיסה', date: '2026-12-21',
+    stops: [['08:00','ארוחת בוקר וצ׳ק אאוט','Wonder Budapest hotel'],['08:45','כיכר הגיבורים (אופציונלי)','Heroes Square Budapest'],['09:15','טירת ויידהוניאד (אופציונלי)','Vajdahunyad Castle Budapest'],['10:00','איסוף מזוודות ויציאה','Wonder Budapest hotel'],['11:10','הגעה מומלצת לשדה','Budapest Airport'],['14:10','טיסת BZ441 לתל אביב','Budapest Airport']] },
+];
+
+const DEFAULT_PACK = [
+  {id:'passport',label:'דרכון'},{id:'ticket',label:'כרטיסי טיסה'},{id:'insurance',label:'ביטוח נסיעות'},
+  {id:'hotelconf',label:'אישור הזמנת מלון'},{id:'swimsuit',label:'בגד ים (מרחצאות)'},{id:'towel',label:'מגבת'},
+  {id:'coat',label:'מעיל חם'},{id:'hat',label:'כובע וכפפות'},{id:'shoes',label:'נעליים נוחות לצעידה'},
+  {id:'adapter',label:'אדפטר Type F'},{id:'powerbank',label:'מטען נייד'},{id:'camera',label:'מצלמה / כבל טעינה'},
+  {id:'meds',label:'תרופות'},{id:'cash',label:'כרטיס אשראי / מזומן'},
+];
+
+let day = 0, done = {}, notes = {}, packChecked = {}, packCustom = [];
+
+const DEFAULT_TRIP = {
+  hotelName: 'Wonder', hotelAddress: '', hotelPhone: '',
+  f1num: 'BZ444', f1day: 'שישי 18.12', f1from: 'תל אביב', f1fromTime: '14:30', f1to: 'בודפשט', f1toTime: '17:05',
+  f2num: 'BZ441', f2day: 'שני 21.12', f2from: 'בודפשט', f2fromTime: '14:10', f2to: 'תל אביב', f2toTime: '18:25',
+};
+let tripInfo = { ...DEFAULT_TRIP };
+
+const DEFAULT_FOOD = [
+  {id:'food-1',name:'Arabica Budapest Király',notes:'בית קפה מגניב',mapUrl:'https://maps.app.goo.gl/DyBUy4uvgdgTWsjSA'},
+  {id:'food-2',name:'Twentysix Budapest Restaurant',notes:'אחלה לברנץ',mapUrl:'https://maps.app.goo.gl/52UEiF9QzySMgFuP6'},
+  {id:'food-3',name:'High Note SkyBar',notes:'רופטופ מהמם',mapUrl:'https://maps.app.goo.gl/VvUJnBfeYMYZaoFcA'},
+  {id:'food-4',name:'Popolare',notes:'מסעדה חלבית',mapUrl:'https://maps.app.goo.gl/RQVu6Arj3N5PdkQd8'},
+];
+let foodPlaces = DEFAULT_FOOD.map(p => ({...p}));
+
+function loadState() {
+  try {
+    done        = JSON.parse(localStorage.getItem('budapest2026-v2')          || '{}');
+    notes       = JSON.parse(localStorage.getItem('budapest2026-notes')       || '{}');
+    packChecked = JSON.parse(localStorage.getItem('budapest2026-pack')        || '{}');
+    packCustom  = JSON.parse(localStorage.getItem('budapest2026-pack-custom') || '[]');
+    const savedTrip = JSON.parse(localStorage.getItem('budapest2026-tripinfo') || 'null');
+    if (savedTrip) tripInfo = { ...DEFAULT_TRIP, ...savedTrip };
+    const savedFood = JSON.parse(localStorage.getItem('budapest2026-food') || 'null');
+    if (savedFood) foodPlaces = savedFood;
+  } catch (e) {}
+}
+function saveState() {
+  try {
+    localStorage.setItem('budapest2026-v2',          JSON.stringify(done));
+    localStorage.setItem('budapest2026-notes',       JSON.stringify(notes));
+    localStorage.setItem('budapest2026-pack',        JSON.stringify(packChecked));
+    localStorage.setItem('budapest2026-pack-custom', JSON.stringify(packCustom));
+    localStorage.setItem('budapest2026-tripinfo',    JSON.stringify(tripInfo));
+    localStorage.setItem('budapest2026-food',        JSON.stringify(foodPlaces));
+  } catch (e) {}
+}
+loadState();
+
+function getCurrentStopInfo() {
+  const now = new Date();
+  const todayStr = now.toISOString().slice(0, 10);
+  const todayDayIdx = days.findIndex(d => d.date === todayStr);
+  if (todayDayIdx === -1) return null;
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+  let idx = 0;
+  days[todayDayIdx].stops.forEach((s, i) => {
+    const [h, m] = s[0].split(':').map(Number);
+    if (nowMins >= h * 60 + m) idx = i;
+  });
+  return { dayIdx: todayDayIdx, stopIdx: idx };
+}
+
+const photoCache = {};
+let lastFocus = null, settingsLastFocus = null;
+function $id(id) { return document.getElementById(id); }
+
+// ── FLIGHTS CARD ──────────────────────────────────────────────────────────────
+
+function renderFlightsCard() {
+  const ti = tripInfo;
+
+  // Outbound flight
+  const f1 = $id('f1display');
+  const f1b = document.createElement('b');
+  f1b.textContent = `הלוך · ${ti.f1num} · ${ti.f1day}`;
+  f1.replaceChildren(f1b, `${ti.f1from} ${ti.f1fromTime} ← ${ti.f1to} ${ti.f1toTime}`);
+
+  // Return flight
+  const f2 = $id('f2display');
+  const f2b = document.createElement('b');
+  f2b.textContent = `חזור · ${ti.f2num} · ${ti.f2day}`;
+  f2.replaceChildren(f2b, `${ti.f2from} ${ti.f2fromTime} ← ${ti.f2to} ${ti.f2toTime}`);
+
+  // Hotel info
+  const hi = $id('hotelInfoContent');
+  hi.replaceChildren();
+  const hb = document.createElement('b');
+  hb.textContent = `🏨 מלון ${ti.hotelName || 'Wonder'}, בודפשט`;
+  hi.append(hb);
+
+  if (ti.hotelAddress.trim()) {
+    const addr = document.createElement('span');
+    addr.textContent = ti.hotelAddress;
+    hi.append(addr, document.createElement('br'));
+    const mapA = document.createElement('a');
+    mapA.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ti.hotelAddress + ', Budapest');
+    mapA.target = '_blank'; mapA.rel = 'noopener'; mapA.textContent = '📍 פתיחה ב-Google Maps';
+    hi.append(mapA);
+  } else {
+    const warn = document.createElement('span');
+    warn.style.cssText = 'color:#c0392b;font-size:15px';
+    warn.textContent = '⚠️ יש להזין את הכתובת המדויקת מאישור ההזמנה';
+    hi.append(warn, document.createElement('br'));
+    const mapA = document.createElement('a');
+    mapA.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((ti.hotelName || 'Wonder') + ' Hotel Budapest');
+    mapA.target = '_blank'; mapA.rel = 'noopener'; mapA.textContent = '📍 פתיחה ב-Google Maps';
+    hi.append(mapA);
+  }
+
+  if (ti.hotelPhone.trim()) {
+    const phoneA = document.createElement('a');
+    phoneA.href = 'tel:' + ti.hotelPhone.trim();
+    phoneA.textContent = '📞 ' + ti.hotelPhone.trim();
+    hi.append(document.createTextNode(' · '), phoneA);
+  }
+
+  // Sync relevant stop times into the daily schedule
+  if (ti.f1toTime)   days[0].stops[0][0] = ti.f1toTime;   // arrival in Budapest
+  if (ti.f2fromTime) days[3].stops[5][0] = ti.f2fromTime; // departure from Budapest
+  if (ti.f2num)      days[3].stops[5][1] = `טיסת ${ti.f2num} לתל אביב`;
+}
+
+// ── SETTINGS PANEL ────────────────────────────────────────────────────────────
+
+function openSettings() {
+  const ti = tripInfo;
+  settingsLastFocus = document.activeElement;
+  $id('sHotelName').value    = ti.hotelName;
+  $id('sHotelAddress').value = ti.hotelAddress;
+  $id('sHotelPhone').value   = ti.hotelPhone;
+  $id('sf1Num').value        = ti.f1num;
+  $id('sf1Day').value        = ti.f1day;
+  $id('sf1From').value       = ti.f1from;
+  $id('sf1FromTime').value   = ti.f1fromTime;
+  $id('sf1To').value         = ti.f1to;
+  $id('sf1ToTime').value     = ti.f1toTime;
+  $id('sf2Num').value        = ti.f2num;
+  $id('sf2Day').value        = ti.f2day;
+  $id('sf2From').value       = ti.f2from;
+  $id('sf2FromTime').value   = ti.f2fromTime;
+  $id('sf2To').value         = ti.f2to;
+  $id('sf2ToTime').value     = ti.f2toTime;
+  $id('sHotelAddress').classList.toggle('needs-fill', !ti.hotelAddress.trim());
+  $id('settingsPage').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $id('settingsBack').focus();
+}
+
+function closeSettings() {
+  $id('settingsPage').hidden = true;
+  document.body.style.overflow = '';
+  if (settingsLastFocus) settingsLastFocus.focus();
+}
+
+$id('openSettings').addEventListener('click', openSettings);
+$id('settingsBack').addEventListener('click', closeSettings);
+
+// Auto-save every field on input
+[
+  ['sHotelName','hotelName'], ['sHotelAddress','hotelAddress'], ['sHotelPhone','hotelPhone'],
+  ['sf1Num','f1num'], ['sf1Day','f1day'], ['sf1From','f1from'], ['sf1FromTime','f1fromTime'],
+  ['sf1To','f1to'],   ['sf1ToTime','f1toTime'],
+  ['sf2Num','f2num'], ['sf2Day','f2day'], ['sf2From','f2from'], ['sf2FromTime','f2fromTime'],
+  ['sf2To','f2to'],   ['sf2ToTime','f2toTime'],
+].forEach(([elId, key]) => {
+  $id(elId).addEventListener('input', () => {
+    tripInfo[key] = $id(elId).value;
+    if (elId === 'sHotelAddress')
+      $id('sHotelAddress').classList.toggle('needs-fill', !$id('sHotelAddress').value.trim());
+    saveState();
+    renderFlightsCard();
+    render();
+  });
+});
+
+function showDetail(name, map) {
+  const info = descriptions[name] || [name, 'בדקו זמני פעילות והגעה לפני הביקור.', map];
+  lastFocus = document.activeElement;
+  $id('detailTitle').textContent = name;
+  $id('detailText').textContent = info[0];
+  $id('detailTip').textContent = '💡 טיפ: ' + info[1];
+  $id('detailMap').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(map);
+  $id('photoWrap').innerHTML = '<div class="photoerror">טוען צילום מ־Wikimedia Commons...</div>';
+  $id('photoCredit').textContent = '';
+  $id('detailPage').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $id('back').focus();
+  loadPhoto(info[2], name);
+}
+function closeDetail() {
+  $id('detailPage').hidden = true;
+  document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+$id('back').addEventListener('click', closeDetail);
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (!$id('detailPage').hidden) closeDetail();
+    else if (!$id('settingsPage').hidden) closeSettings();
+  }
+});
+
+async function loadPhoto(query, name) {
+  const wrap = $id('photoWrap');
+  if (photoCache[query]) { renderPhoto(wrap, photoCache[query], name); return; }
+  try {
+    const url = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' +
+      encodeURIComponent(query + ' filetype:bitmap') +
+      '&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1000&format=json&origin=*';
+    const data = await (await fetch(url)).json();
+    if ($id('detailTitle').textContent !== name) return;
+    const pages = Object.values(data.query?.pages || {}).filter(x => x.imageinfo?.[0]?.thumburl);
+    if (!pages.length) throw Error('no image');
+    const ii = pages[0].imageinfo[0];
+    photoCache[query] = { thumburl: ii.thumburl, descriptionurl: ii.descriptionurl };
+    renderPhoto(wrap, photoCache[query], name);
+  } catch (e) {
+    if ($id('detailTitle').textContent !== name) return;
+    wrap.innerHTML = '<div class="photoerror">לא הצלחנו לטעון תמונה. נדרש חיבור לאינטרנט.</div>';
+    const a = document.createElement('a');
+    a.href = 'https://commons.wikimedia.org/w/index.php?search=' + encodeURIComponent(query) + '&title=Special:MediaSearch&type=image';
+    a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'לצפייה בתמונות ב־Wikimedia Commons';
+    $id('photoCredit').replaceChildren(a);
+  }
+}
+function renderPhoto(wrap, cached, name) {
+  const img = document.createElement('img');
+  img.className = 'photo'; img.alt = 'צילום מהיעד: ' + name; img.loading = 'eager'; img.src = cached.thumburl;
+  img.onerror = () => { wrap.innerHTML = '<div class="photoerror">התמונה אינה זמינה כרגע.</div>'; };
+  wrap.replaceChildren(img);
+  if (cached.descriptionurl) {
+    const a = document.createElement('a');
+    a.href = cached.descriptionurl; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'מקור התמונה ופרטי הרישיון: Wikimedia Commons';
+    $id('photoCredit').replaceChildren(a);
+  }
+}
+
+function render() { renderTabs(); renderStops(); renderProgress(); }
+
+function renderTabs() {
+  const tabs = $id('tabs');
+  tabs.replaceChildren();
+  days.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = d.name;
+    b.className = i === day ? 'active' : '';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(i === day));
+    b.onclick = () => { day = i; render(); };
+    tabs.append(b);
+  });
+}
+
+function renderStops() {
+  const d = days[day];
+  $id('title').textContent = d.title;
+  $id('desc').textContent = d.desc;
+  const container = $id('stops');
+  container.replaceChildren();
+  const cur = getCurrentStopInfo();
+
+  d.stops.forEach((s, i) => {
+    const key = day + '-' + i;
+    const isCurrent = cur && cur.dayIdx === day && cur.stopIdx === i;
+    const row = document.createElement('div');
+    row.className = 'stop' + (done[key] ? ' done' : '') + (isCurrent ? ' current-stop' : '');
+
+    if (isCurrent) {
+      const badge = document.createElement('span');
+      badge.className = 'current-badge'; badge.textContent = '← עכשיו';
+      row.append(badge);
+    }
+
+    const c = document.createElement('input');
+    c.type = 'checkbox'; c.checked = !!done[key];
+    c.setAttribute('aria-label', 'סמן ביקור: ' + s[1]);
+    c.onchange = () => { done[key] = c.checked; saveState(); render(); };
+
+    const t = document.createElement('span');
+    t.className = 'time'; t.textContent = s[0];
+
+    const wrap = document.createElement('div');
+
+    const nameBtn = document.createElement('button');
+    nameBtn.type = 'button'; nameBtn.className = 'placebtn'; nameBtn.textContent = s[1];
+    nameBtn.setAttribute('aria-label', 'פרטים על ' + s[1]);
+    nameBtn.onclick = () => showDetail(s[1], s[2]);
+
+    const mapLink = document.createElement('a');
+    mapLink.className = 'map'; mapLink.textContent = '📍 ניווט במפות';
+    mapLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s[2]);
+    mapLink.target = '_blank'; mapLink.rel = 'noopener';
+
+    const noteToggle = document.createElement('button');
+    noteToggle.type = 'button'; noteToggle.className = 'note-toggle';
+    noteToggle.textContent = notes[key] ? '✏️ הערה' : '+ הוסף הערה';
+
+    const noteArea = document.createElement('textarea');
+    noteArea.className = 'stop-note-area';
+    noteArea.placeholder = 'הערה אישית לתחנה זו...';
+    noteArea.value = notes[key] || '';
+    noteArea.setAttribute('aria-label', 'הערה ל' + s[1]);
+    noteArea.style.display = notes[key] ? 'block' : 'none';
+    noteArea.addEventListener('input', () => {
+      notes[key] = noteArea.value; saveState();
+      noteToggle.textContent = noteArea.value ? '✏️ הערה' : '+ הוסף הערה';
+    });
+    noteToggle.onclick = () => {
+      const show = noteArea.style.display === 'none';
+      noteArea.style.display = show ? 'block' : 'none';
+      if (show) noteArea.focus();
+    };
+
+    wrap.append(nameBtn, mapLink, noteToggle, noteArea);
+    row.append(c, t, wrap);
+    container.append(row);
+  });
+
+  if (day === 2) {
+    const ex = document.createElement('div'); ex.className = 'extra';
+    const h = document.createElement('h3'); h.textContent = 'רעיונות נוספים אם נשאר זמן'; ex.append(h);
+    [['משטח ההחלקה בפארק העירוני','Budapest City Park Ice Rink'],['שוק חג המולד באובודה','Obuda Christmas Market Budapest']].forEach(item => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.textContent = 'מידע על ' + item[0] + ' ←';
+      b.onclick = () => showDetail(item[0], item[1]); ex.append(b);
+    });
+    container.append(ex);
+  }
+}
+
+function renderProgress() {
+  const total = days.reduce((n, d) => n + d.stops.length, 0);
+  const n = Object.values(done).filter(Boolean).length;
+  $id('count').textContent = n + ' מתוך ' + total + ' תחנות סומנו';
+  $id('fill').style.width = (100 * n / total) + '%';
+}
+
+function renderFoodList() {
+  const list = $id('foodList');
+  list.replaceChildren();
+  if (!foodPlaces.length) {
+    const em = document.createElement('p');
+    em.className = 'muted'; em.style.marginTop = '8px';
+    em.textContent = 'אין מקומות ברשימה עדיין.';
+    list.append(em); return;
+  }
+  foodPlaces.forEach(place => {
+    const div = document.createElement('div');
+    div.className = 'food-item';
+    const name = document.createElement('div');
+    name.className = 'food-name'; name.textContent = place.name;
+    div.append(name);
+    if (place.notes) {
+      const n = document.createElement('div');
+      n.className = 'food-notes'; n.textContent = place.notes;
+      div.append(n);
+    }
+    const actions = document.createElement('div');
+    actions.className = 'food-actions';
+    if (place.mapUrl) {
+      const a = document.createElement('a');
+      a.href = place.mapUrl; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'map'; a.textContent = '📍 ניווט ב-Google Maps';
+      actions.append(a);
+    }
+    const del = document.createElement('button');
+    del.type = 'button'; del.className = 'del-btn';
+    del.textContent = '🗑️ מחיקה';
+    del.setAttribute('aria-label', 'מחק ' + place.name);
+    del.onclick = () => { foodPlaces = foodPlaces.filter(p => p.id !== place.id); saveState(); renderFoodList(); };
+    actions.append(del);
+    div.append(actions);
+    list.append(div);
+  });
+}
+
+let txStart = 0, tyStart = 0;
+$id('dayCard').addEventListener('touchstart', e => { txStart = e.touches[0].clientX; tyStart = e.touches[0].clientY; }, { passive: true });
+$id('dayCard').addEventListener('touchend', e => {
+  const dx = txStart - e.changedTouches[0].clientX;
+  const dy = tyStart - e.changedTouches[0].clientY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 55) {
+    if (dx > 0 && day < days.length - 1) { day++; render(); }
+    else if (dx < 0 && day > 0) { day--; render(); }
+  }
+}, { passive: true });
+
+$id('reset').onclick = () => $id('resetDialog').showModal();
+$id('cancelReset').onclick = () => $id('resetDialog').close();
+$id('confirmReset').onclick = () => {
+  done = {}; saveState(); render();
+  $id('resetDialog').close(); showToast('כל הסימונים אופסו');
+};
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
+  document.body.append(t); setTimeout(() => t.remove(), 2500);
+}
+
+let rate = parseFloat(localStorage.getItem('budapest2026-rate') || '86');
+$id('rateInput').value = rate;
+
+function conv() {
+  const ils = parseFloat($id('ilsInput').value);
+  const huf = parseFloat($id('hufInput').value);
+  $id('hufResult').textContent = isNaN(ils) ? '—' : Math.round(ils * rate).toLocaleString('he-IL');
+  $id('ilsResult').textContent = isNaN(huf) ? '—' : (huf / rate).toFixed(2);
+}
+$id('ilsInput').addEventListener('input', conv);
+$id('hufInput').addEventListener('input', conv);
+$id('rateInput').addEventListener('change', () => {
+  const v = parseFloat($id('rateInput').value);
+  if (!isNaN(v) && v > 0) {
+    rate = v; localStorage.setItem('budapest2026-rate', String(rate)); conv();
+    $id('rateStatus').textContent = '✓ שמור'; setTimeout(() => { $id('rateStatus').textContent = ''; }, 2000);
+  }
+});
+(async () => {
+  try {
+    const data = await (await fetch('https://open.er-api.com/v6/latest/ILS')).json();
+    if (data.rates?.HUF) {
+      rate = Math.round(data.rates.HUF * 10) / 10;
+      $id('rateInput').value = rate;
+      $id('rateStatus').textContent = '✓ שער עדכני';
+      localStorage.setItem('budapest2026-rate', String(rate)); conv();
+      setTimeout(() => { $id('rateStatus').textContent = ''; }, 3000);
+    }
+  } catch (e) {}
+})();
+
+function allPackItems() {
+  return [...DEFAULT_PACK, ...packCustom.map(label => ({ id: 'c-' + label, label }))];
+}
+function renderPackList() {
+  const list = $id('packList');
+  list.replaceChildren();
+  const all = allPackItems();
+  const checked = all.filter(x => packChecked[x.id]).length;
+  $id('packCount').textContent = checked + ' מתוך ' + all.length;
+  $id('packFill').style.width = all.length ? (100 * checked / all.length) + '%' : '0%';
+  all.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'pack-item' + (packChecked[item.id] ? ' done' : '');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.id = 'pk-' + item.id; cb.checked = !!packChecked[item.id];
+    cb.setAttribute('aria-label', item.label);
+    cb.onchange = () => { packChecked[item.id] = cb.checked; saveState(); renderPackList(); };
+    const lbl = document.createElement('label');
+    lbl.htmlFor = 'pk-' + item.id; lbl.textContent = item.label;
+    div.append(cb, lbl); list.append(div);
+  });
+}
+$id('packAddBtn').onclick = () => {
+  const inp = $id('packNewItem'), val = inp.value.trim();
+  if (!val) return;
+  if (allPackItems().some(x => x.label === val)) { showToast('פריט זה כבר ברשימה'); return; }
+  packCustom.push(val); saveState(); renderPackList(); inp.value = ''; inp.focus();
+};
+$id('packNewItem').addEventListener('keydown', e => { if (e.key === 'Enter') $id('packAddBtn').click(); });
+
+$id('foodAddBtn').onclick = () => {
+  const name = $id('foodName').value.trim();
+  const notes = $id('foodNotes').value.trim();
+  const mapUrl = $id('foodMapUrl').value.trim();
+  if (!name) { showToast('יש להזין שם מקום'); $id('foodName').focus(); return; }
+  foodPlaces.push({ id: 'food-' + Date.now(), name, notes, mapUrl });
+  saveState(); renderFoodList();
+  $id('foodName').value = ''; $id('foodNotes').value = ''; $id('foodMapUrl').value = '';
+  $id('foodName').focus(); showToast('נוסף: ' + name);
+};
+$id('foodName').addEventListener('keydown', e => { if (e.key === 'Enter') $id('foodNotes').focus(); });
+$id('foodNotes').addEventListener('keydown', e => { if (e.key === 'Enter') $id('foodMapUrl').focus(); });
+$id('foodMapUrl').addEventListener('keydown', e => { if (e.key === 'Enter') $id('foodAddBtn').click(); });
+
+function setupCollapsible(hdId, bodyId, iconId, initialOpen) {
+  const hd = $id(hdId), body = $id(bodyId), icon = $id(iconId);
+  let open = initialOpen;
+  const update = () => {
+    body.style.display = open ? '' : 'none';
+    icon.style.transform = open ? '' : 'rotate(-90deg)';
+    hd.setAttribute('aria-expanded', String(open));
+  };
+  update();
+  hd.addEventListener('click', () => { open = !open; update(); });
+  hd.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open = !open; update(); } });
+}
+setupCollapsible('convHd', 'convBody', 'convIcon', true);
+setupCollapsible('packHd', 'packBody', 'packIcon', false);
+setupCollapsible('foodHd', 'foodBody', 'foodIcon', false);
+
+render();
+renderFlightsCard();
+renderPackList();
+renderFoodList();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
